@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GERM Electronic Company Ltd — Electronics Experts in Rwanda</title>
+<meta name="description" content="Rwanda's trusted electronics company. Repair, buy, sell electronics & CCTV installation in Kigali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #08111f;
+  --dark2: #0d1d35;
+  --dark3: #112444;
+  --gold: #e9a21b;
+  --gold2: #f5b731;
+  --gold-dim: rgba(233,162,27,0.12);
+  --gold-border: rgba(233,162,27,0.3);
+  --white: #ffffff;
+  --off-white: #f7f4ef;
+  --text: #1a2535;
+  --muted: #6b7a93;
+  --light-border: #e8e4dc;
+  --card-bg: #ffffff;
+  --font: 'Outfit', sans-serif;
+  --font-serif: 'Crimson Pro', serif;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font); color: var(--text); background: var(--white); overflow-x: hidden; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ─── NAVBAR ─── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+  background: rgba(8,17,31,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(233,162,27,0.1);
+  transition: all 0.3s var(--ease);
+}
+#navbar.scrolled { height: 60px; background: rgba(8,17,31,0.98); }
+
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-icon {
+  width: 42px; height: 42px; background: var(--gold);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: var(--dark); font-family: var(--font);
+  position: relative; overflow: hidden;
+}
+.brand-icon::after {
+  content: ''; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+.nav-brand:hover .brand-icon::after { transform: translateX(100%); }
+.brand-text { line-height: 1.1; }
+.brand-name { font-size: 16px; font-weight: 800; color: var(--white); letter-spacing: 0.01em; }
+.brand-name span { color: var(--gold); }
+.brand-sub { font-size: 10px; color: #5a6a82; font-weight: 400; letter-spacing: 0.05em; }
+
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links a {
+  color: #8a9ab5; font-size: 13px; font-weight: 500;
+  text-decoration: none; padding: 8px 14px; border-radius: 8px;
+  transition: all 0.2s; letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.nav-links a.active { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold); color: var(--dark); font-size: 13px;
+  font-weight: 700; padding: 10px 22px; border-radius: 10px;
+  border: none; cursor: pointer; font-family: var(--font);
+  text-decoration: none; transition: all 0.2s; letter-spacing: 0.02em;
+}
+.nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 2px; background: var(--white);
+  border-radius: 2px; display: block; transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 68px; left: 0; right: 0;
+  background: rgba(8,17,31,0.98); backdrop-filter: blur(20px);
+  padding: 20px 24px; border-bottom: 1px solid rgba(233,162,27,0.15);
+  z-index: 999; flex-direction: column; gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: #8a9ab5; font-size: 15px; font-weight: 500;
+  text-decoration: none; padding: 12px 16px; border-radius: 10px;
+  transition: all 0.2s;
+}
+.mobile-menu a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.mobile-menu .nav-cta { text-align: center; margin-top: 8px; display: block; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: var(--dark);
+  position: relative; overflow: hidden; padding: 100px 48px 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0;
+}
+.hero-circle {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(233,162,27,0.08);
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+.hero-circle:nth-child(1) { width: 600px; height: 600px; top: -200px; right: -150px; animation-delay: 0s; }
+.hero-circle:nth-child(2) { width: 900px; height: 900px; top: -400px; right: -350px; animation-delay: 0.5s; }
+.hero-circle:nth-child(3) { width: 1200px; height: 1200px; top: -600px; right: -550px; animation-delay: 1s; }
+.hero-glow {
+  position: absolute; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(233,162,27,0.06) 0%, transparent 70%);
+  top: -100px; right: -100px; border-radius: 50%;
+}
+.hero-dot-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-dim); border: 1px solid var(--gold-border);
+  color: var(--gold); font-size: 12px; font-weight: 600;
+  padding: 7px 16px; border-radius: 50px; margin-bottom: 32px;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  animation: fadeInDown 0.8s var(--ease) forwards;
+}
+.badge-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 62px); font-weight: 900;
+  color: var(--white); line-height: 1.05; margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  animation: fadeInUp 0.8s 0.1s var(--ease) both;
+}
+.hero h1 .accent { color: var(--gold); display: block; }
+.hero h1 .serif-line {
+  font-family: var(--font-serif); font-weight: 300; font-style: italic;
+  font-size: 0.85em; color: #8a9ab5; display: block; margin-top: 4px;
+}
+
+.hero-desc {
+  font-size: 17px; color: #7a8ba5; line-height: 1.8; max-width: 520px;
+  margin-bottom: 40px; font-weight: 300;
+  animation: fadeInUp 0.8s 0.2s var(--ease) both;
+}
+
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeInUp 0.8s 0.3s var(--ease) both;
+}
+.btn-primary {
+  background: var(--gold); color: var(--dark); font-size: 14px; font-weight: 700;
+  padding: 15px 32px; border-radius: 12px; border: none; cursor: pointer;
+  font-family: var(--font); text-decoration: none; display: inline-flex;
+  align-items: center; gap: 8px; transition: all 0.25s; letter-spacing: 0.02em;
+}
+.btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,162,27,0.35); }
+.btn-secondary {
+  background: transparent; color: var(--white); font-size: 14px; font-weight: 500;
+  padding: 15px 32px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer; font-family: var(--font); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap;
+  animation: fadeInUp 0.8s 0.4s var(--ease) both;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.07);
+}
+.hero-stat-num { font-size: 28px; font-weight: 800; color: var(--white); line-height: 1; }
+.hero-stat-num span { color: var(--gold); }
+.hero-stat-label { font-size: 12px; color: #5a6a82; margin-top: 4px; font-weight: 400; }
+
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── SECTION COMMONS ─── */
+.section { padding: 96px 48px; }
+.section-alt { background: var(--off-white); }
+.section-dark { background: var(--dark); }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fdf3dc; color: #a05c10; font-size: 11px; font-weight: 700;
+  padding: 5px 14px; border-radius: 50px; margin-bottom: 16px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.section-tag-dark {
+  background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border);
+}
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-header h2 {
+  font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; color: var(--text);
+  margin-bottom: 14px; letter-spacing: -0.02em; line-height: 1.15;
+}
+.section-header h2.light { color: var(--white); }
+.section-header p { font-size: 16px; color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
+.section-header p.light { color: #5a6a82; }
+
+/* ─── SERVICES ─── */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.service-card {
+  background: var(--white); border: 1px solid var(--light-border);
+  border-radius: 16px; padding: 32px 28px; transition: all 0.3s var(--ease);
+  position: relative; overflow: hidden; cursor: default;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold); transform: scaleX(0); transition: transform 0.3s var(--ease);
+  transform-origin: left;
+}
+.service-card:hover { transform: translateY(-6px); border-color: rgba(233,162,27,0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+.service-card:hover::before { transform: scaleX(1); }
+.s-icon {
+  width: 56px; height: 56px; background: #fdf3dc; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 20px;
+  transition: transform 0.3s var(--ease);
+}
+.service-card:hover .s-icon { transform: scale(1.1) rotate(5deg); }
+.service-card h3 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.service-card p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+.service-card .s-arrow {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--gold);
+  font-size: 13px; font-weight: 600; margin-top: 16px;
+  opacity: 0; transform: translateX(-8px); transition: all 0.3s;
+}
+.service-card:hover .s-arrow { opacity: 1; transform: translateX(0); }
+
+/* ─── PRODUCTS ─── */
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.product-card {
+  background: var(--white); border: 1px solid var(--light-border);
+  border-radius: 16px; overflow: hidden; transition: all 0.3s var(--ease);
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+.product-img {
+  height: 170px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #f7f4ef 0%, #ede8df 100%); font-size: 64px;
+  position: relative; overflow: hidden;
+}
+.product-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.04));
+}
+.product-badge {
+  position: absolute; top: 12px; left: 12px; font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 6px; letter-spacing: 0.04em;
+  text-transform: uppercase; z-index: 1;
+}
+.badge-new { background: #d1fae5; color: #065f46; }
+.badge-used { background: #fef3c7; color: #92400e; }
+.badge-sale { background: #fee2e2; color: #991b1b; }
+.product-body { padding: 18px; }
+.product-body h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.product-price { font-size: 17px; font-weight: 800; color: var(--dark); margin: 8px 0; }
+.product-price span { font-size: 12px; font-weight: 400; color: var(--muted); }
+.product-desc { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+.product-btn {
+  width: 100%; padding: 10px; border-radius: 10px; font-family: var(--font);
+  font-size: 13px; font-weight: 700; cursor: pointer; border: none;
+  background: var(--dark); color: var(--gold); transition: all 0.2s; letter-spacing: 0.02em;
+}
+.product-btn:hover { background: var(--gold); color: var(--dark); }
+
+/* ─── PRICING ─── */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto; }
+.pricing-card {
+  background: var(--dark2); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px; padding: 36px 28px; position: relative; overflow: hidden;
+  transition: all 0.3s var(--ease);
+}
+.pricing-card:hover { transform: translateY(-4px); border-color: rgba(233,162,27,0.2); }
+.pricing-card.featured {
+  border: 2px solid var(--gold); background: var(--dark3);
+}
+.pricing-card.featured::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+}
+.popular-tag {
+  position: absolute; top: -1px; right: 24px;
+  background: var(--gold); color: var(--dark); font-size: 10px; font-weight: 800;
+  padding: 6px 14px; border-radius: 0 0 10px 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; font-family: var(--font);
+}
+.pricing-plan-name { font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.pricing-card h3 { font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+.pricing-card .tagline { font-size: 13px; color: #5a6a82; margin-bottom: 24px; font-weight: 300; }
+.price-block { display: flex; align-items: baseline; gap: 4px; margin-bottom: 24px; }
+.price-amount { font-size: 38px; font-weight: 900; color: var(--white); line-height: 1; }
+.price-currency { font-size: 16px; font-weight: 600; color: #5a6a82; }
+.price-period { font-size: 13px; color: #5a6a82; }
+.pricing-divider { height: 1px; background: rgba(255,255,255,0.07); margin-bottom: 24px; }
+.pricing-features { list-style: none; margin-bottom: 28px; }
+.pricing-features li {
+  font-size: 13px; color: #8a9ab5; padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex; align-items: center; gap: 10px; font-weight: 300;
+}
+.pricing-features li:last-child { border-bottom: none; }
+.feat-check { color: var(--gold); font-size: 15px; font-weight: 700; flex-shrink: 0; }
+.pricing-btn {
+  width: 100%; padding: 13px; border-radius: 12px; font-family: var(--font);
+  font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all 0.25s;
+  letter-spacing: 0.02em;
+}
+.pricing-btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.15); }
+.pricing-btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.pricing-btn-gold { background: var(--gold); color: var(--dark); }
+.pricing-btn-gold:hover { background: var(--gold2); transform: translateY(-1px); }
+
+/* ─── WHY US ─── */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.why-card {
+  background: var(--white); border: 1px solid var(--light-border); border-radius: 16px; padding: 28px 24px;
+  transition: all 0.3s var(--ease);
+}
+.why-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.why-num {
+  font-size: 42px; font-weight: 900; color: #ede8df;
+  line-height: 1; margin-bottom: 4px; font-family: var(--font);
+  transition: color 0.3s;
+}
+.why-card:hover .why-num { color: rgba(233,162,27,0.15); }
+.why-icon { font-size: 28px; margin-bottom: 12px; }
+.why-card h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.why-card p { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.testi-card {
+  background: var(--dark2); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 28px; transition: all 0.3s var(--ease);
+}
+.testi-card:hover { transform: translateY(-4px); border-color: rgba(233,162,27,0.2); }
+.testi-stars { color: var(--gold); font-size: 15px; margin-bottom: 16px; letter-spacing: 2px; }
+.testi-text {
+  font-size: 14px; color: #8a9ab5; line-height: 1.8; margin-bottom: 20px;
+  font-family: var(--font-serif); font-style: italic; font-size: 16px; font-weight: 300;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 42px; height: 42px; border-radius: 50%; background: var(--dark3);
+  border: 1px solid var(--gold-border); display: flex; align-items: center;
+  justify-content: center; color: var(--gold); font-size: 13px; font-weight: 800;
+  flex-shrink: 0;
+}
+.author-name { font-size: 14px; font-weight: 700; color: var(--white); }
+.author-role { font-size: 12px; color: #5a6a82; margin-top: 2px; }
+
+/* ─── CONTACT ─── */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; max-width: 980px; margin: 0 auto; }
+.contact-info h3 { font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 12px; line-height: 1.2; }
+.contact-info > p { font-size: 15px; color: #5a6a82; line-height: 1.7; margin-bottom: 36px; font-weight: 300; }
+.c-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.c-icon-wrap {
+  width: 44px; height: 44px; background: var(--gold-dim); border: 1px solid var(--gold-border);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.c-item strong { font-size: 12px; font-weight: 700; color: var(--gold); display: block; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
+.c-item span { font-size: 14px; color: #8a9ab5; font-weight: 300; }
+
+.contact-form {
+  background: var(--white); border: 1px solid var(--light-border);
+  border-radius: 20px; padding: 36px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fg { margin-bottom: 16px; }
+.fg label {
+  font-size: 11px; font-weight: 700; color: var(--muted); display: block;
+  margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.fg input, .fg select, .fg textarea {
+  width: 100%; font-size: 14px; padding: 12px 16px;
+  border: 1.5px solid var(--light-border); border-radius: 10px;
+  background: var(--off-white); color: var(--text); font-family: var(--font);
+  outline: none; transition: border-color 0.2s, background 0.2s;
+  font-weight: 400;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: var(--gold); background: var(--white);
+}
+.fg textarea { height: 110px; resize: vertical; }
+.form-submit {
+  width: 100%; background: var(--dark); color: var(--gold); font-size: 15px;
+  font-weight: 700; padding: 15px; border-radius: 12px; border: none;
+  cursor: pointer; font-family: var(--font); margin-top: 8px;
+  transition: all 0.25s; letter-spacing: 0.02em;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.form-submit:hover { background: var(--gold); color: var(--dark); }
+.form-success {
+  display: none; text-align: center; padding: 32px;
+  color: #065f46; background: #d1fae5; border-radius: 12px;
+  font-weight: 600; font-size: 15px;
+}
+
+/* ─── CTA BANNER ─── */
+.cta-section {
+  background: var(--dark); padding: 100px 48px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 800px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(233,162,27,0.05) 0%, transparent 70%);
+}
+.cta-section h2 {
+  font-size: clamp(28px, 4vw, 48px); font-weight: 900; color: var(--white);
+  margin-bottom: 16px; position: relative; letter-spacing: -0.02em;
+}
+.cta-section p { font-size: 17px; color: #5a6a82; margin-bottom: 40px; position: relative; font-weight: 300; }
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+/* ─── FOOTER ─── */
+footer { background: #040c17; color: #5a6a82; padding: 72px 48px 32px; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-about p { font-size: 14px; line-height: 1.8; margin-top: 16px; max-width: 260px; font-weight: 300; }
+.footer-col h4 {
+  color: var(--white); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px;
+}
+.footer-col a { display: block; font-size: 14px; color: #5a6a82; text-decoration: none; margin-bottom: 12px; transition: color 0.2s; font-weight: 300; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06); padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.footer-bottom p { font-size: 13px; }
+.social-row { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 9px;
+  border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center;
+  justify-content: center; color: #5a6a82; font-size: 16px; text-decoration: none;
+  transition: all 0.2s;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ─── WHATSAPP ─── */
+.whatsapp-btn {
+  position: fixed; bottom: 28px; right: 28px; z-index: 900;
+  width: 58px; height: 58px; background: #25d366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.45); text-decoration: none;
+  transition: all 0.3s var(--ease); animation: wa-enter 0.5s 1s var(--ease) both;
+}
+.whatsapp-btn:hover { transform: scale(1.12); box-shadow: 0 6px 32px rgba(37,211,102,0.55); }
+.whatsapp-btn svg { width: 30px; height: 30px; fill: white; }
+.wa-label {
+  position: absolute; right: 70px; background: var(--dark); color: var(--white);
+  font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 8px;
+  white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s; font-family: var(--font);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.wa-label::after {
+  content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+  width: 0; height: 0; border-left: 6px solid var(--dark);
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+.whatsapp-btn:hover .wa-label { opacity: 1; }
+@keyframes wa-enter { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
+
+/* ─── ANIMATIONS ─── */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  #navbar { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  #hero { padding: 100px 24px 72px; }
+  .section { padding: 72px 24px; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .cta-section { padding: 72px 24px; }
+  footer { padding: 56px 24px 28px; }
+}
+@media (max-width: 600px) {
+  .hero-stats { gap: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--light-border); border-bottom: 1px solid var(--light-border);
+}
+.stat-block {
+  padding: 36px 16px; text-align: center;
+  border-right: 1px solid var(--light-border); background: var(--white);
+  transition: background 0.2s;
+}
+.stat-block:last-child { border-right: none; }
+.stat-block:hover { background: #fdf8ef; }
+.stat-number { font-size: 36px; font-weight: 900; color: var(--dark); line-height: 1; font-family: var(--font); }
+.stat-number em { color: var(--gold); font-style: normal; }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 400; letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <div class="brand-icon">G</div>
+    <div class="brand-text">
+      <div class="brand-name"><span>GERM</span> Electronic</div>
+      <div class="brand-sub">Company Ltd · Kigali, Rwanda</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get a Quote →</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#contact" class="nav-cta" onclick="closeMenu()">Get a Quote →</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-dot-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Rwanda's Trusted Electronics Experts
+    </div>
+    <h1>
+      Your One-Stop
+      <span class="accent">Electronics Hub</span>
+      <span class="serif-line">in the heart of Kigali</span>
+    </h1>
+    <p class="hero-desc">We repair, sell, buy, and install electronics with expert precision. From smartphones to CCTV security systems — GERM Electronic delivers quality you can trust.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services →</a>
+      <a href="#contact" class="btn-secondary">📞 Book a Repair</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">500<span>+</span></div>
+        <div class="hero-stat-label">Devices Repaired</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">200<span>+</span></div>
+        <div class="hero-stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-label">CCTV Installs</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5<span>+</span></div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-block reveal">
+    <div class="stat-number" data-target="500">0<em>+</em></div>
+    <div class="stat-label">Devices Repaired</div>
+  </div>
+  <div class="stat-block reveal reveal-delay-1">
+    <div class="stat-number" data-target="200">0<em>+</em></div>
+    <div class="stat-label">Happy Clients</div>
+  </div>
+  <div class="stat-block reveal reveal-delay-2">
+    <div class="stat-number" data-target="50">0<em>+</em></div>
+    <div class="stat-label">CCTV Installations</div>
+  </div>
+  <div class="stat-block reveal reveal-delay-3">
+    <div class="stat-number" data-target="5">0<em>+</em></div>
+    <div class="stat-label">Years in Business</div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="section" id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">⚡ What We Offer</div>
+    <h2>Our Services</h2>
+    <p>Professional electronic services delivered with expert precision, quality parts, and guaranteed satisfaction.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="s-icon">🔧</div>
+      <h3>Electronics Repair</h3>
+      <p>Expert repair of phones, laptops, TVs, home appliances and all electronic devices with genuine parts and warranty.</p>
+      <div class="s-arrow">Learn more →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="s-icon">🛒</div>
+      <h3>Electronics Sales</h3>
+      <p>Wide range of quality new and certified refurbished electronics at the most competitive prices in Rwanda.</p>
+      <div class="s-arrow">Shop now →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="s-icon">💰</div>
+      <h3>Buy Your Device</h3>
+      <p>We buy used or unwanted electronics at fair prices. Get an instant quote and fast payment on the spot.</p>
+      <div class="s-arrow">Get a quote →</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-icon">📹</div>
+      <h3>CCTV Installation</h3>
+      <p>Professional CCTV camera installation for homes and businesses. Full setup, wiring, and remote monitoring.</p>
+      <div class="s-arrow">Get installed →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="s-icon">⚡</div>
+      <h3>Electrical Services</h3>
+      <p>Complete electrical wiring, networking, and power installation for homes and commercial spaces across Rwanda.</p>
+      <div class="s-arrow">Contact us →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="s-icon">🎧</div>
+      <h3>Technical Support</h3>
+      <p>On-call and on-site technical support for all your electronics issues, system setup and regular maintenance.</p>
+      <div class="s-arrow">Call us →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="section section-alt" id="products">
+  <div class="section-header reveal">
+    <div class="section-tag">🛍️ Shop With Us</div>
+    <h2>Featured Products</h2>
+    <p>Quality electronics at prices that make sense. New and refurbished options available with warranty.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        📱
+        <span class="product-badge badge-new">New</span>
+      </div>
+      <div class="product-body">
+        <h4>Smartphones</h4>
+        <div class="product-price">From RWF 80,000 <span>/ unit</span></div>
+        <p class="product-desc">Latest Android & iOS devices. All brands available with warranty.</p>
+        <button class="product-btn" onclick="scrollToContact()">Inquire Now</button>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img">
+        💻
+        <span class="product-badge badge-used">Refurbished</span>
+      </div>
+      <div class="product-body">
+        <h4>Laptops & PCs</h4>
+        <div class="product-price">From RWF 120,000 <span>/ unit</span></div>
+        <p class="product-desc">Certified refurbished computers, tested and ready to use.</p>
+        <button class="product-btn" onclick="scrollToContact()">Inquire Now</button>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img">
+        📹
+        <span class="product-badge badge-new">New</span>
+      </div>
+      <div class="product-body">
+        <h4>CCTV Cameras</h4>
+        <div class="product-price">From RWF 45,000 <span>/ cam</span></div>
+        <p class="product-desc">HD indoor & outdoor security cameras with night vision.</p>
+        <button class="product-btn" onclick="scrollToContact()">Inquire Now</button>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        📺
+        <span class="product-badge badge-new">New</span>
+      </div>
+      <div class="product-body">
+        <h4>Smart TVs</h4>
+        <div class="product-price">From RWF 200,000 <span>/ unit</span></div>
+        <p class="product-desc">LED & Smart TVs from top global brands. All sizes.</p>
+        <button class="product-btn" onclick="scrollToContact()">Inquire Now</button>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img">
+        🔋
+        <span class="product-badge badge-sale">Hot Deal</span>
+      </div>
+      <div class="product-body">
+        <h4>Accessories</h4>
+        <div class="product-price">From RWF 2,000 <span>/ item</span></div>
+        <p class="product-desc">Chargers, cables, batteries, cases and more.</p>
+        <button class="product-btn" onclick="scrollToContact()">Inquire Now</button>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img">
+        🖨️
+        <span class="product-badge badge-used">Refurbished</span>
+      </div>
+      <div class="product-body">
+        <h4>Printers & Scanners</h4>
+        <div class="product-price">From RWF 60,000 <span>/ unit</span></div>
+        <p class="product-desc">Office and home printers. All major brands stocked.</p>
+        <button class="product-btn" onclick="scrollToContact()">Inquire Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="section section-dark" id="pricing">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-dark">💎 Transparent Pricing</div>
+    <h2 class="light">Clear & Honest Prices</h2>
+    <p class="light">No hidden charges. Know exactly what you pay before work begins on your device.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="pricing-plan-name">Starter</div>
+      <h3>Basic Repair</h3>
+      <p class="tagline">Minor fixes & diagnostics</p>
+      <div class="price-block">
+        <span class="price-currency">RWF</span>
+        <span class="price-amount">5,000</span>
+        <span class="price-period">/ start</span>
+      </div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li><span class="feat-check">✓</span> Free Diagnosis</li>
+        <li><span class="feat-check">✓</span> Screen Cleaning</li>
+        <li><span class="feat-check">✓</span> Software Fix & Update</li>
+        <li><span class="feat-check">✓</span> Battery Health Check</li>
+        <li><span class="feat-check">✓</span> 7-Day Warranty</li>
+      </ul>
+      <button class="pricing-btn pricing-btn-outline" onclick="scrollToContact()">Book Repair</button>
+    </div>
+    <div class="pricing-card featured reveal reveal-delay-1">
+      <div class="popular-tag">★ Most Popular</div>
+      <div class="pricing-plan-name">Standard</div>
+      <h3>Full Repair</h3>
+      <p class="tagline">Screen, battery & hardware</p>
+      <div class="price-block">
+        <span class="price-currency">RWF</span>
+        <span class="price-amount">15,000</span>
+        <span class="price-period">/ avg</span>
+      </div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li><span class="feat-check">✓</span> Free Diagnosis</li>
+        <li><span class="feat-check">✓</span> Screen Replacement</li>
+        <li><span class="feat-check">✓</span> Battery Replacement</li>
+        <li><span class="feat-check">✓</span> Full Hardware Fix</li>
+        <li><span class="feat-check">✓</span> 30-Day Warranty</li>
+      </ul>
+      <button class="pricing-btn pricing-btn-gold" onclick="scrollToContact()">Book Repair</button>
+    </div>
+    <div class="pricing-card reveal reveal-delay-2">
+      <div class="pricing-plan-name">Security</div>
+      <h3>CCTV Package</h3>
+      <p class="tagline">Full installation & setup</p>
+      <div class="price-block">
+        <span class="price-currency">RWF</span>
+        <span class="price-amount">80,000</span>
+        <span class="price-period">/ 4 cams</span>
+      </div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li><span class="feat-check">✓</span> 4 HD Cameras Included</li>
+        <li><span class="feat-check">✓</span> DVR/NVR System</li>
+        <li><span class="feat-check">✓</span> Full Cable & Wiring</li>
+        <li><span class="feat-check">✓</span> Remote Mobile Viewing</li>
+        <li><span class="feat-check">✓</span> 90-Day Support</li>
+      </ul>
+      <button class="pricing-btn pricing-btn-outline" onclick="scrollToContact()">Get Quote</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="section section-alt" id="about">
+  <div class="section-header reveal">
+    <div class="section-tag">🏆 Why Choose Us</div>
+    <h2>The GERM Difference</h2>
+    <p>We don't just fix electronics — we deliver peace of mind, every single time.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <div class="why-icon">🛡️</div>
+      <h4>Certified Technicians</h4>
+      <p>Our team is trained and certified to handle all types of devices safely and professionally.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">02</div>
+      <div class="why-icon">⚡</div>
+      <h4>Fast Turnaround</h4>
+      <p>Most repairs completed within 24 hours. We respect your time as much as you do.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">03</div>
+      <div class="why-icon">🧾</div>
+      <h4>Transparent Pricing</h4>
+      <p>No hidden charges. You receive a clear quote before any work begins on your device.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">04</div>
+      <div class="why-icon">🏆</div>
+      <h4>Quality Guaranteed</h4>
+      <p>All repairs include a warranty. We stand 100% behind the quality of our work.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">05</div>
+      <div class="why-icon">📍</div>
+      <h4>Local & Trusted</h4>
+      <p>Proudly serving Rwanda with honest, reliable service since our founding day.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">06</div>
+      <div class="why-icon">🕐</div>
+      <h4>Always Available</h4>
+      <p>Reach us any time for urgent repairs and emergency technical support needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section section-dark" id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-dark">⭐ Reviews</div>
+    <h2 class="light">What Customers Say</h2>
+    <p class="light">Trusted by hundreds of satisfied clients across Kigali and beyond.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"GERM fixed my laptop in just one day. Excellent service, very affordable, and the team was super professional and friendly."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JM</div>
+        <div>
+          <div class="author-name">Jean Mutabazi</div>
+          <div class="author-role">Business Owner · Kigali</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"They installed CCTV cameras at my shop so professionally. Punctual, skilled, and even taught me how to monitor remotely from my phone."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AN</div>
+        <div>
+          <div class="author-name">Amina Nkurunziza</div>
+          <div class="author-role">Shop Owner · Nyamirambo</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Bought a smartphone from GERM and got an amazing deal. Genuine products with great after-sales support. I always come back here first!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">EK</div>
+        <div>
+          <div class="author-name">Eric Kagabo</div>
+          <div class="author-role">Student · Remera</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="section section-dark" id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-dark">✉️ Get In Touch</div>
+    <h2 class="light">Contact Us Today</h2>
+    <p class="light">Book a repair, request a quote, or ask us anything. We reply fast.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <h3>We're ready to help you right now</h3>
+      <p>Visit our shop in Kigali or reach out online. Our expert team is ready to assist with any electronics need, big or small.</p>
+      <div class="c-item">
+        <div class="c-icon-wrap">📍</div>
+        <div><strong>Location</strong><span>Kigali, Rwanda</span></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon-wrap">📞</div>
+        <div><strong>Phone</strong><span>+250 700 000 000</span></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon-wrap">✉️</div>
+        <div><strong>Email</strong><span>info@germelectronic.rw</span></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon-wrap">🕐</div>
+        <div><strong>Working Hours</strong><span>Monday – Saturday · 8:00 AM – 6:00 PM</span></div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-1">
+      <div id="form-fields">
+        <div class="form-row">
+          <div class="fg"><label>Full Name</label><input type="text" id="fname" placeholder="Your full name"></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" id="fphone" placeholder="+250 7XX XXX XXX"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" id="femail" placeholder="your@email.com"></div>
+        <div class="fg">
+          <label>Service Needed</label>
+          <select id="fservice">
+            <option value="">Select a service...</option>
+            <option>Electronics Repair</option>
+            <option>Buy Electronics</option>
+            <option>Sell My Device</option>
+            <option>CCTV Installation</option>
+            <option>Electrical Services</option>
+            <option>Technical Support</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea id="fmessage" placeholder="Describe your issue or request in detail..."></textarea></div>
+        <button class="form-submit" onclick="submitForm()">
+          Send Message <span>→</span>
+        </button>
+      </div>
+      <div class="form-success" id="form-success">
+        ✅ Thank you! Your message has been sent.<br>
+        <span style="font-weight:400;font-size:13px;color:#047857;display:block;margin-top:6px">We'll contact you within 24 hours.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <h2>Ready to get started?</h2>
+  <p>Walk into our shop or call us today. Fast, reliable, affordable electronics service in Rwanda.</p>
+  <div class="cta-btns">
+    <a href="#contact" class="btn-primary">Book a Repair →</a>
+    <a href="#products" class="btn-secondary">🛒 View Products</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="nav-brand" style="text-decoration:none;display:flex;align-items:center;gap:12px;">
+        <div class="brand-icon">G</div>
+        <div class="brand-text">
+          <div class="brand-name"><span>GERM</span> Electronic</div>
+          <div class="brand-sub">Company Ltd</div>
+        </div>
+      </div>
+      <p>Your trusted partner for all electronic needs in Rwanda. Quality, speed, and honesty in every single service we deliver.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Electronics Repair</a>
+      <a href="#services">Electronics Sales</a>
+      <a href="#services">Buy My Device</a>
+      <a href="#services">CCTV Installation</a>
+      <a href="#services">Technical Support</a>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#products">Smartphones</a>
+      <a href="#products">Laptops & PCs</a>
+      <a href="#products">CCTV Cameras</a>
+      <a href="#products">Smart TVs</a>
+      <a href="#products">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 GERM Electronic Company Ltd. All rights reserved. Kigali, Rwanda.</p>
+    <div class="social-row">
+      <a href="#" class="social-btn" title="Facebook">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="#" class="social-btn" title="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://wa.me/250700000000" class="social-btn" title="WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.112 1.524 5.836L.054 23.785a.5.5 0 0 0 .608.65l6.13-1.604A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.01-1.376l-.36-.213-3.724.976.992-3.624-.234-.372A9.818 9.818 0 1 1 12 21.818z"/></svg>
+      </a>
+      <a href="#" class="social-btn" title="YouTube">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#040c17"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/250700000000" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">
+  <span class="wa-label">Chat with us on WhatsApp</span>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.112 1.524 5.836L.054 23.785a.5.5 0 0 0 .608.65l6.13-1.604A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.01-1.376l-.36-.213-3.724.976.992-3.624-.234-.372A9.818 9.818 0 1 1 12 21.818z"/></svg>
+</a>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  // Active nav link
+  const sections = ['services','products','pricing','about','testimonials','contact'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 100) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Mobile menu
+function toggleMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.querySelector('em') ? el.querySelector('em').outerHTML : '';
+  let count = 0;
+  const step = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    count = Math.min(count + step, target);
+    el.innerHTML = count + suffix;
+    if (count >= target) clearInterval(timer);
+  }, 40);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = true;
+      animateCounter(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+// Contact form
+function scrollToContact() {
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+}
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  if (!name || !phone) {
+    alert('Please fill in at least your name and phone number.');
+    return;
+  }
+  document.getElementById('form-fields').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
